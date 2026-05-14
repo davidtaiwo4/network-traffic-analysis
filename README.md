@@ -1,10 +1,11 @@
-# Network Traffic Analysis — Ann's Bad Aim (Forensics Challenge)
+# Network Traffic Analysis 
 
 ## Overview
 
-This project documents the forensic investigation and network traffic analysis performed on the **Ann's Bad Aim** challenge from the Honeynet Project Forensics Contest.
+This project documents the forensic investigation and network traffic analysis performed on a packet capture.
+The story behind the packet capture is to investigate Ann’s computer(192.168.1.158) which sent IMs over wireless network to a rogue computer. The mission is to figure out who Ann was IM-ing, what she sent and recover evidence.
 
-The objective of this investigation was to analyze packet capture (PCAP) data, identify AIM communications, reconstruct transferred files, and recover evidence hidden within network traffic.
+The objective of this investigation was to analyze packet capture (PCAP) data, identify AIM communications, reconstruct transferred files and recover evidence hidden within network traffic.
 
 The analysis involved:
 - Packet inspection using Wireshark
@@ -18,19 +19,18 @@ During the investigation, a transferred Microsoft Word document named **recipe.d
 
 ---
 
-# Challenge Information
+### Challenge Information
 
 | Field | Details |
 |---|---|
 | Challenge Name | Ann's Bad Aim |
 | Category | Network Forensics |
-| Source | Honeynet Project Forensics Contest |
 | Evidence Type | Packet Capture (PCAP) |
 | Analysis Focus | AIM Chat and File Transfer Investigation |
 
 ---
 
-# Investigation Objectives
+### Investigation Objectives
 
 - Analyze packet capture traffic
 - Investigate AIM communications
@@ -42,18 +42,17 @@ During the investigation, a transferred Microsoft Word document named **recipe.d
 
 ---
 
-# Tools Used
+#### Tools Used
 
 | Tool | Purpose |
 |---|---|
 | Wireshark | Packet analysis and stream reconstruction |
 | NetworkMiner | File extraction and artifact recovery |
-| Hex Viewer | File signature verification |
 | TCP Stream Analysis | Session reconstruction |
 
 ---
 
-# Step 1 — Open the Packet Capture
+#### Step 1 — Open the Packet Capture
 
 The PCAP evidence file was opened in Wireshark for analysis.
 
@@ -67,13 +66,15 @@ This established visibility into the traffic contained within the capture.
 
 ---
 
-## 📷 Opening the PCAP File
+####  Opening the PCAP File
+Open the pcap file and search for the IP address of Ann's computer(192.168.1.158) to see suspicious communications.
 
-![Opening PCAP](images/open-pcap.png)
+PCAP result showing Ann's IP <img width="1501" height="883" alt="Screenshot 2026-05-14 112619" src="https://github.com/user-attachments/assets/c0754fc8-5056-4ac9-a994-b5d2b1510a24" />
+
 
 ---
 
-# Step 2 — Filter for AIM Traffic
+#### Step 2 — Filter for AIM Traffic
 
 AOL Instant Messenger (AIM) communications primarily operate over TCP port 5190.
 
@@ -85,19 +86,21 @@ The traffic was filtered to isolate AIM communications and file transfer session
 tcp.port == 5190
 ```
 
-This filter narrowed the analysis to AIM-related network sessions.
+This filter narrowed the analysis to AIM-related network sessions. 
+Followed the stream after clicking the first result from the source IP address to inspect any suspicious conversation.
 
 ---
 
-## 📷 AIM Traffic Filter
+#### AIM Traffic Filter
 
-![AIM Traffic Filter](images/aim-filter.png)
+AIM Traffic Filter<img width="1744" height="882" alt="Screenshot 2026-05-14 113116" src="https://github.com/user-attachments/assets/58495b04-f838-4076-ad16-4e6ab8170dae" />
+
 
 ---
 
-# Step 3 — Extract the Chat History
+#### Step 3 — Extract the Chat History
 
-TCP stream reconstruction was used to inspect the AIM conversation.
+TCP stream was followed to inspect the AIM conversation.
 
 The stream revealed:
 - Chat messages exchanged between users
@@ -114,13 +117,13 @@ This confirmed the existence of a file transfer associated with the conversation
 
 ---
 
-## 📷 TCP Stream Chat Reconstruction
+#### TCP Stream Evidence
 
-![TCP Stream Chat](images/tcp-chat-stream.png)
+TCP Stream Chat<img width="1634" height="830" alt="Screenshot 2026-05-14 113325" src="https://github.com/user-attachments/assets/f1109329-515a-4512-973d-d4419a488268" />
 
 ---
 
-# Step 4 — Identify the File Transfer
+#### Step 4 — Identify the File Transfer
 
 After reviewing the chat session, the investigation moved to the second TCP connection responsible for the direct file transfer.
 
@@ -131,19 +134,20 @@ The second stream contained:
 
 The transferred file identified within the stream was:
 
-### recipe.docx
+##### recipe.docx
 
-This confirmed that a Microsoft Word document had been transferred between hosts.
-
----
-
-## 📷 File Transfer Stream
-
-![File Transfer Stream](images/file-transfer-stream.png)
+This confirmed that a Microsoft Word document had been transferred from Ann's computer to the unknown computer.
 
 ---
 
-# Step 5 — Carve the File from the Stream
+#### File Transfer Stream
+
+File Transfer Stream<img width="1735" height="837" alt="Screenshot 2026-05-14 113422" src="https://github.com/user-attachments/assets/fcf30e70-4666-4243-946d-6832c2aee62e" />
+
+
+---
+
+#### Step 5 — Carve the File from the Stream
 
 The file transfer stream was analyzed further to recover the transferred document.
 
@@ -163,13 +167,14 @@ This process successfully recovered the transferred document from the packet str
 
 ---
 
-## 📷 File Carving Process
+#### File Carving Process
 
-![File Carving](images/file-carving.png)
+File Carving<img width="1568" height="800" alt="Screenshot 2026-05-14 122955" src="https://github.com/user-attachments/assets/6babcfb2-975a-4c78-81ce-c1699dfc89a9" />
+
 
 ---
 
-# Step 6 — File Extraction Using NetworkMiner
+#### Step 6 — File Extraction Using NetworkMiner
 
 NetworkMiner was used to streamline the extraction process and automatically reconstruct transferred files from the PCAP.
 
@@ -183,13 +188,14 @@ Within the Files tab, the transferred file **recipe.docx** was identified and ex
 
 ---
 
-## 📷 NetworkMiner File Extraction
+#### NetworkMiner File Extraction
 
-![NetworkMiner Extraction](images/networkminer-extraction.png)
+NetworkMiner Extraction<img width="1515" height="755" alt="Screenshot 2026-05-14 113957" src="https://github.com/user-attachments/assets/f8b30858-1b80-4a8e-9963-6ddbbfa8bf3c" />
+
 
 ---
 
-# Step 7 — Verify File Signature and Content
+#### Step 7 — Verify File Signature and Content
 
 The recovered document was analyzed to verify its file type and inspect its contents.
 
@@ -205,13 +211,14 @@ This confirmed that meaningful evidence had been successfully extracted from the
 
 ---
 
-## 📷 Recovered recipe.docx File
+####  Recovered recipe.docx File
 
-![Recovered File](images/recovered-file.png)
+Recovered File<img width="1479" height="701" alt="Screenshot 2026-04-25 002051" src="https://github.com/user-attachments/assets/61599438-4f77-4ddd-b0c2-92298a5c5d61" />
+
 
 ---
 
-# Findings Summary
+### Findings Summary
 
 | Category | Observation |
 |---|---|
@@ -226,7 +233,7 @@ This confirmed that meaningful evidence had been successfully extracted from the
 
 ---
 
-# Key Findings
+### Key Findings
 
 | Finding | Details |
 |---|---|
@@ -238,7 +245,7 @@ This confirmed that meaningful evidence had been successfully extracted from the
 
 ---
 
-# Skills Demonstrated
+### Skills Demonstrated
 
 - Network Traffic Analysis
 - Packet Capture Investigation
@@ -253,7 +260,7 @@ This confirmed that meaningful evidence had been successfully extracted from the
 
 ---
 
-# Outcome
+### Outcome
 
 This project demonstrates hands-on experience performing network forensic investigations using packet analysis and file extraction techniques.
 
@@ -266,4 +273,4 @@ The investigation successfully involved:
 - Verifying file signatures and contents
 - Documenting forensic findings in a structured workflow
 
-This project highlights practical SOC, forensic analysis, and incident investigation skills commonly used in cybersecurity and digital forensics environments.
+This project highlights practical SOC, forensic analysis and incident investigation skills commonly used in cybersecurity and digital forensics environments.
